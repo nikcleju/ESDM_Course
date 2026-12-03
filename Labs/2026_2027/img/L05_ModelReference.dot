@@ -1,0 +1,36 @@
+digraph ModelReference {
+  graph [rankdir=TB, bgcolor="white", pad=0.15, nodesep=0.45,
+         ranksep=0.65, fontname="DejaVu Sans", fontsize=14];
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans",
+        fontsize=12, color="#435469", fillcolor="white", margin="0.18,0.12"];
+  edge [fontname="DejaVu Sans", fontsize=10, color="#435469", arrowsize=0.8];
+
+  subgraph cluster_test {
+    label="TEST MODEL: AlarmTest.slx";
+    labelloc=t; labeljust=l;
+    style="rounded,filled"; color="#91a8bd"; fillcolor="#f1f5f9"; margin=20;
+    { rank=same;
+      stimuli [label="Test input signals\nDoorOpen, CodeOK"];
+      reference [label="Model block\nAlarmController", fillcolor="#dbeafe", color="#2563a6", penwidth=1.5];
+      scope [label="Scope / logging\nObserve AlarmOn"];
+    }
+    stimuli -> reference [label="2 Boolean inputs"];
+    reference -> scope [label="AlarmOn"];
+  }
+
+  subgraph cluster_controller {
+    label="CONTROLLER MODEL: AlarmController.slx (separate file)";
+    labelloc=t; labeljust=l;
+    style="rounded,filled"; color="#80a99b"; fillcolor="#f0f8f4"; margin=20;
+    { rank=same;
+      inputs [label="Root Inports\nDoorOpen\nCodeOK"];
+      chart [label="Stateflow chart\nAlarm logic", fillcolor="#d9eee4"];
+      output [label="Root Outport\nAlarmOn"];
+    }
+    inputs -> chart;
+    chart -> output;
+  }
+
+  reference -> chart [style=dashed, color="#2563a6", fontcolor="#2563a6",
+                     label="references the controller file\n(not a signal connection)", minlen=1];
+}
