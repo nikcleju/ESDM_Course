@@ -28,7 +28,8 @@ to be run on the same processing device
 
 - Tasks may be interrupted (preempted) by higher priority tasks, when priorities are defined
 
-- Tasks may be periodic (e.g. run every 10 ms) or aperiodic
+- Tasks may be periodic (e.g. run every 10 ms) or aperiodic. If a task is periodic,
+  the start/finish/deadline times refer to the current run.
 
 ### Task
 
@@ -120,7 +121,7 @@ Explanations for EDF example:
   - if L > 0, the task is late, i.e. its deadline was exceeded
   - if L < 0, the task is early, i.e. it finished ahead of its deadline
 
-- EDF minimizes the maximum lateness among all tasks. If no deadline is exceeded, $L_{max} \le 0$ and EDF maximizes the safety margin between the finish time and the deadline
+- EDF minimizes the maximum lateness among all tasks (i.e. the lateness of the worst-case task). If no deadline is exceeded, $L_{max} \le 0$ and EDF maximizes the safety margin between the finish time and the deadline, for the worst-case task.
 
 ### Priority Inversion
 
@@ -223,7 +224,11 @@ Example:
 
 Solution with lock ordering:
 
-- Assign each lock a unique numerical value: A=1, B=2, and C=3, and require that locks be acquired in increasing order
+- Assign each lock a unique numerical value: A=1, B=2, and C=3, and require that if a thread needs to acquire multiple locks, they must be acquired in increasing order of their numerical values.
 - T2 is not allowed to acquire B before A, so "*and T2 holds B and needs A*" is impossible
 - T2 must first acquire A before it can get B, so it waits for T1 to release A
 - Deadlock is avoided
+
+### Lock ordering
+
+- Note: If a thread needs only B, it can acquire it without acquiring A first; but if it needs both A and B, it must acquire A first, then B.
