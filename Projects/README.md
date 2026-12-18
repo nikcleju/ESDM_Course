@@ -1,6 +1,6 @@
 ## Projects
 
-For the last weeks of the semester, you will have to implement a mini-project in Simulink.
+For the last weeks of the semester, you will have to implement a mini-project in Simulink/Stateflow.
 
 The project will be done individually.
 
@@ -12,15 +12,14 @@ The projects must be presented in the last week or during the exam session, befo
 
 - If anything seems overly complicated, ask me, I may simplify the requirement.
 
-- Two or three tests are enough (e.g. some normal function and some error detection).
-
-- In general, calibrate the total amount of work for the time available (approx. 4 sessions x 3 hours). 
+- In general, calibrate the total amount of work for the time available (approx. 4 sessions x 3 hours).
 
 ## Deliverables
-  
+
 In the end you should hand over the following deliverables:
 
-- The Simulink file (*.slx) of your model, containing a state machine implementing the functionality described in the project topic.
+- The Simulink file (*.slx) of your model containing a state machine implementing the functionality described in the project topic.
+  Also include any necessary supporting files, for example a Matlab script with parameters (if you use parameters defined in a script, not directly in the Simulink model)
 
 - A project report, containing:
 
@@ -39,7 +38,7 @@ In the end you should hand over the following deliverables:
 - I will inspect (offline) the `*.slx` file and the report delivered and evaluate them
 - We will have a small project presentation for each project:
 
-  - the student presents the design of the model
-  - I shall ask a couple of questions from the implementation
-  - 5-10 mins per project, no slides, we discuss on the Simulink model, online
+  - the student presents the design of the model and the basic flow;
+  - I shall ask a couple of questions about the implementation;
+  - 5-10 minutes per project, no slides, we discuss directly on the Simulink model, possibly online
 
